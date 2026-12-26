@@ -292,6 +292,7 @@
   .lockbox p{ color:var(--muted); font-size:13.5px; line-height:1.65; margin:0 0 14px; }
   .panel.locked > *:not(.lockbox){ display:none; }
   .panel.locked > .lockbox{ display:block; }
+  #homeVip{ font-size:22px; letter-spacing:-.2px; }
   .counter{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
   .pill{
     display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px;
@@ -362,7 +363,7 @@
         <div class="card hero">
           <div class="sphere">B</div>
           <h2>عناوين وهوكات<br /><span class="grad">لقناتك أنت</span></h2>
-          <p>كتب الموضوع ديالك، واختار الستايل — كنرجعو ليك عناوين وهوكات جاهزة للنسخ، مع فحص SEO ووسوم ونص صورة مصغرة.</p>
+          <p>كتب الموضوع ديالك، واختار الستايل — كنرجعو ليك عناوين وهوكات جاهزة للنسخ، مع وسوم، وفحص SEO ونص صورة مصغرة (هادو فـ VIP).</p>
           <div class="cta">
             <button class="btn btn-primary" data-goto="tools">ابدأ بالأدوات</button>
             <button class="btn btn-gold" data-goto="vip">VIP</button>
@@ -430,7 +431,7 @@
           </button>
           <button class="card tool" data-tool="tags">
             <span class="tic" style="background:linear-gradient(140deg,#64d2ff,#0a84ff)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 4L7 20M17 4l-2 16M4 9h17M3 15h17"/></svg></span>
-            <b>الوسوم</b><span>هاشتاغات جاهزة للنسخ</span>
+            <b>الوسوم والهاشتاغات</b><span>هاشتاغات جاهزة للنسخ</span>
           </button>
           <button class="card tool" data-tool="thumb">
             <span class="tic" style="background:linear-gradient(140deg,#ffd60a,#ff9f0a)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8"/></svg></span>
@@ -503,7 +504,7 @@
         </div>
         <div class="seg" role="tablist" aria-label="مدة الاشتراك">
           <button id="segMonthly" class="on">شهري</button>
-          <button id="segYearly">سنوي −17%</button>
+          <button id="segYearly">سنوي · خصم 17%</button>
         </div>
 
         <div class="card plan">
@@ -514,7 +515,7 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> 3 توليدات وسوم كل نهار (3 هاشتاغات)</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> معاينة نص الصورة المصغرة</li>
           </ul>
-          <button class="btn btn-ghost plan-btn" data-plan="Free">الخطة الحالية</button>
+          <button class="btn btn-ghost plan-btn" id="freePlanBtn" data-plan="Free">الخطة الحالية</button>
         </div>
 
         <div class="card plan hot">
@@ -545,11 +546,12 @@
           <div class="sub" id="accPlanSub" style="color:var(--muted);font-size:12.5px;margin-top:4px">باقي 3 من 3 عناوين اليوم</div>
           <div id="accVipBox" style="display:none;margin-top:12px">
             <div class="msg ok show" style="margin-top:0">VIP مفعّل فهاد الجهاز ✓</div>
-            <button class="btn btn-ghost" id="vipOff" style="width:100%;margin-top:12px">خروج من VIP</button>
+            <button class="btn btn-ghost" id="showCodeBtn" style="width:100%;margin-top:12px">بدّل الكود</button>
+            <button class="btn btn-ghost" id="vipOff" style="width:100%;margin-top:8px">خروج من VIP</button>
           </div>
         </div>
 
-        <div class="card" style="margin-top:12px">
+        <div class="card" id="codeCard" style="margin-top:12px">
           <h3 style="margin:0 0 6px;font-size:17px">عندك كود VIP؟</h3>
           <p class="hint" style="margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.6">دخّل الكود اللي وصلك من Gumroad وغادي يتفعّل VIP فهاد الجهاز.</p>
           <div class="code-row">
@@ -779,6 +781,9 @@
     document.querySelectorAll("[data-vip-only]").forEach(function (el) {
       el.style.display = vip ? "none" : "inline-flex";
     });
+    $("freePlanBtn").textContent = vip ? "خطة مجانية" : "الخطة الحالية";
+    $("vipCta").textContent = vip ? "VIP مفعّل ✓" : "فعّل VIP بكود";
+    $("codeCard").style.display = vip ? "none" : "block";
     var gl = $("gumroadLink");
     if (GUMROAD_URL) { gl.href = GUMROAD_URL; } else { gl.href = "#"; }
   }
@@ -843,8 +848,10 @@
     }
   };
 
+  /* FSI/PDI (U+2068/U+2069) كيعزلو الكلمة اللاتينية باش ما يخربش ترتيب الجملة العربية */
+  function iso(v) { return "\u2068" + v + "\u2069"; }
   function fill(tpl, topic, channel) {
-    return tpl.replace(/\{t\}/g, topic).replace(/\{c\}/g, channel);
+    return tpl.replace(/\{t\}/g, iso(topic)).replace(/\{c\}/g, iso(channel));
   }
 
   $("genTitles").addEventListener("click", function () {
@@ -854,7 +861,7 @@
     if (!topic) { toast("كتب الموضوع أولاً"); $("topic").focus(); return; }
     if (titlesLeft() <= 0) {
       out.innerHTML = "";
-      out.appendChild(note("سالاو ليك " + FREE_TITLES_PER_DAY + " عناوين اليوم. VIP كيعطيك بلا حدود."));
+      out.appendChild(note("وصلتي للحد ديال اليوم: " + FREE_TITLES_PER_DAY + " عناوين. VIP كيعطيك بلا حدود."));
       var b = document.createElement("button");
       b.className = "btn btn-gold"; b.style.width = "100%"; b.textContent = "فعّل VIP بكود";
       b.addEventListener("click", function () { goto("account"); });
@@ -870,7 +877,7 @@
     set.hooks.forEach(function (h) { out.appendChild(outRow(fill(h, topic, channel))); });
     if (!isVip()) {
       var u = bump("titles");
-      out.appendChild(note("باقي ليك " + Math.max(0, FREE_TITLES_PER_DAY - u.titles) + " من " + FREE_TITLES_PER_DAY + " عناوين اليوم (Free)."));
+      out.appendChild(note("باقي ليك " + Math.max(0, FREE_TITLES_PER_DAY - u.titles) + " من " + FREE_TITLES_PER_DAY + " عناوين اليوم · خطة Free"));
     }
     refresh();
   });
@@ -913,7 +920,7 @@
     if (!raw) { toast("كتب الكلمات المفتاحية أولاً"); $("tagInput").focus(); return; }
     if (tagsLeft() <= 0) {
       out.innerHTML = "";
-      out.appendChild(note("سالاو ليك " + FREE_TAGS_PER_DAY + " توليدات وسوم اليوم. VIP كيعطيك بلا حدود."));
+      out.appendChild(note("وصلتي للحد ديال اليوم: " + FREE_TAGS_PER_DAY + " توليدات وسوم. VIP كيعطيك بلا حدود."));
       var b = document.createElement("button");
       b.className = "btn btn-gold"; b.style.width = "100%"; b.textContent = "فعّل VIP بكود";
       b.addEventListener("click", function () { goto("account"); });
@@ -927,7 +934,7 @@
       .map(function (s) { return "#" + s.replace(/^#/, ""); });
     out.innerHTML = "";
     out.appendChild(outRow(tags.join(" ")));
-    out.appendChild(note(tags.length + " هاشتاغات" + (isVip() ? " — VIP بلا حدود" : " — فحدّ Free (3)") + " ✓"));
+    out.appendChild(note(tags.length + " هاشتاغات" + (isVip() ? " — VIP بلا حدود" : " — حدّ Free هو 3") + " ✓"));
     if (!isVip()) {
       var u = bump("tags");
       out.appendChild(note("باقي ليك " + Math.max(0, FREE_TAGS_PER_DAY - u.tags) + " من " + FREE_TAGS_PER_DAY + " توليدات وسوم اليوم."));
@@ -965,8 +972,13 @@
     });
   });
   $("vipCta").addEventListener("click", function () {
+    if (isVip()) { toast("VIP مفعّل من قبل ✓"); goto("account"); return; }
     goto("account");
     setTimeout(function () { $("vipCode").focus(); }, 200);
+  });
+  $("showCodeBtn").addEventListener("click", function () {
+    $("codeCard").style.display = "block";
+    $("vipCode").focus();
   });
 
   /* ---------------- VIP code activation ---------------- */
@@ -1043,7 +1055,7 @@
 
     verifyWithGumroad(code).then(function (res) {
       if (res.ok) { activateVip(code, "gumroad"); msg("ok", "تم تفعيل VIP ✓ (تحقق من Gumroad)"); toast("VIP مفعّل ✓"); }
-      else if (res.reason === "invalid") { msg("err", "هاد الكود ما لقيناهش أو ما بقاش صالح. عاود شوف الإيميل ديال Gumroad."); }
+      else if (res.reason === "invalid") { msg("err", "هاد الكود ماشي صحيح ولا ما بقاش صالح. عاود شوف الإيميل ديال Gumroad."); }
       else if (res.reason === "inactive") { msg("err", "هاد الكود متوقف (مسترجع ولا ملغى)."); }
       else { msg("warn", "ما قدرناش نتأكدو من Gumroad دابا. عاود جرّب من بعد."); }
     }).catch(function (err) {
@@ -1051,10 +1063,10 @@
       if (reason === "noconfig" || reason === "network") {
         if (localCheck(code)) {
           activateVip(code, "local");
-          msg("warn", "تم تفعيل VIP ✓ (تحقق محلي ديال شكل الكود — التحقق من Gumroad غادي يتفعّل ملي يتزاد رابط المنتوج).");
+          msg("warn", "تفعّل VIP ✓ (تحقق محلي ديال شكل الكود — التحقق الرسمي من Gumroad غادي يتزاد قريباً).");
           toast("VIP مفعّل ✓");
         } else {
-          msg("err", "الكود ما بقاش صالح. تأكد منو وعاود جرّب، ولا تواصل مع الدعم.");
+          msg("err", "الكود ماشي صحيح. تأكد منو وعاود جرّب، ولا تواصل مع الدعم.");
         }
       } else {
         msg("err", "وقع مشكل فالتحقق. عاود جرّب من بعد.");
