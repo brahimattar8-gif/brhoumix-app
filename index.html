@@ -279,19 +279,59 @@
   .toast.show{ transform:translate(-50%,0); visibility:visible; }
   @media (min-width:900px){ .toast{ top:54px; } }
 </style>
+<style>
+  /* ---------- VIP gating additions ---------- */
+  .tool{ position:relative; }
+  .lock-chip{
+    position:absolute; top:12px; inset-inline-end:12px; display:inline-flex; align-items:center;
+    font-size:10.5px; font-weight:800; letter-spacing:.4px; padding:3px 8px; border-radius:999px;
+    background:rgba(255,214,10,.16); border:1px solid rgba(255,214,10,.45); color:#ffe98a;
+  }
+  .lockbox{ display:none; text-align:center; padding:4px 2px 6px; }
+  .lockbox .lk{ font-size:34px; line-height:1; margin-bottom:8px; }
+  .lockbox p{ color:var(--muted); font-size:13.5px; line-height:1.65; margin:0 0 14px; }
+  .panel.locked > *:not(.lockbox){ display:none; }
+  .panel.locked > .lockbox{ display:block; }
+  .counter{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+  .pill{
+    display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px;
+    font-size:12px; font-weight:800; border:1px solid var(--stroke); background:var(--glass); color:var(--ink);
+  }
+  .pill.vip{ background:linear-gradient(90deg,rgba(255,214,10,.24),rgba(255,159,10,.16)); border-color:rgba(255,214,10,.55); color:#ffe98a; }
+  .code-row{ display:flex; gap:8px; align-items:stretch; }
+  .code-row input{
+    flex:1; min-width:0; border-radius:14px; border:1px solid var(--stroke);
+    background:rgba(4,6,26,.45); padding:11px 14px; outline:none;
+    text-transform:uppercase; letter-spacing:1.5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:15px;
+  }
+  .code-row input:focus{ border-color:var(--cyan); }
+  .code-row .btn{ flex:0 0 auto; padding:0 18px; }
+  .msg{ margin-top:11px; font-size:13.5px; line-height:1.6; border-radius:13px; padding:10px 13px; display:none; }
+  .msg.show{ display:block; }
+  .msg.ok{ background:rgba(48,209,88,.14); border:1px solid rgba(48,209,88,.4); color:#b7f5c6; }
+  .msg.err{ background:rgba(255,55,95,.12); border:1px solid rgba(255,55,95,.4); color:#ffc2ce; }
+  .msg.warn{ background:rgba(255,214,10,.12); border:1px solid rgba(255,214,10,.4); color:#ffe98a; }
+  .steps{ list-style:none; margin:0; padding:0; display:grid; gap:13px; }
+  .steps li{ display:flex; gap:11px; font-size:14px; line-height:1.6; color:#dbe2ff; }
+  .steps .n{
+    flex:0 0 auto; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+    font-weight:800; font-size:13px; background:linear-gradient(140deg,var(--cyan),var(--violet)); color:#fff;
+  }
+  .link-btn{ color:var(--cyan); font-weight:700; text-decoration:none; border-bottom:1px dashed rgba(100,210,255,.5); }
+</style>
 </head>
 <body>
 <div class="stage">
 
   <aside class="side">
-    <h1>BRHOUMIX<br /><span class="grad">على iPhone</span></h1>
-    <p>نفس منصة BRHOUMIX اللي صاوبنا — الزجاج السائل، السمك ورا الزجاج، والأدوات — دابا فواجهة هاتف: قنواتك، أدوات النمو، وخطط الربح فبلاصة وحدة.</p>
+    <h1>BRHOUMIX<br /><span class="grad">استوديو صانع المحتوى</span></h1>
+    <p>أداة عربية لكل صانع محتوى: عناوين وهوكات، فحص SEO، وسوم وهاشتاغات، ونص الصورة المصغرة — كلشي فبلاصة وحدة، خدامة على الهاتف.</p>
     <ul>
-      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> مولد عناوين وهوكات خدام</li>
-      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> فحص SEO للعنوان + وسوم (أقصى 6)</li>
-      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> خطط Free / Pro / Gold VIP للربح</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> جرّب مجاناً — 3 عناوين كل نهار</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> VIP بلا حدود بكود كتشريه</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> ما كنجمعو حتى معطيات — كلشي كيبقى فالجهاز</li>
     </ul>
-    <div class="note"><b>باش تشوفو عندك فالآيفون:</b> افتح هاد الصفحة فـ Safari، ضغط على زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية» — غادي يولي عندك كتطبيق. نسخة <b>IPA</b> للمتجر خاصها Mac وحساب Apple Developer، هادي هي النسخة التجريبية للمعاينة.</div>
+    <div class="note"><b>باش تشوفو عندك فالآيفون:</b> افتح هاد الصفحة فـ Safari، ضغط على زر المشاركة، واختار «إضافة إلى الشاشة الرئيسية» — غادي يولي عندك كتطبيق.</div>
   </aside>
 
   <div class="phone" id="phone">
@@ -313,7 +353,7 @@
       <section class="view active" id="view-home">
         <div class="app-head">
           <div class="avatar">B</div>
-          <div class="who"><small>مرحباً بعودتك 👋</small><b>BRHOUMIX Platform</b></div>
+          <div class="who"><small>مرحباً بعودتك 👋</small><b>BRHOUMIX Studio</b></div>
           <button class="icon-btn" id="installBtn" aria-label="ثبّت التطبيق على الشاشة الرئيسية">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
           </button>
@@ -321,79 +361,64 @@
 
         <div class="card hero">
           <div class="sphere">B</div>
-          <h2>استوديو الزجاج<br /><span class="grad">السائل ديالك</span></h2>
-          <p>SEO، Shorts، تحليلات وتصميم — لقنوات Dokutime و The Goat و vegeta ego. كلشي فبلاصة وحدة، والسمك كيعوم ورا الزجاج.</p>
+          <h2>عناوين وهوكات<br /><span class="grad">لقناتك أنت</span></h2>
+          <p>كتب الموضوع ديالك، واختار الستايل — كنرجعو ليك عناوين وهوكات جاهزة للنسخ، مع فحص SEO ووسوم ونص صورة مصغرة.</p>
           <div class="cta">
             <button class="btn btn-primary" data-goto="tools">ابدأ بالأدوات</button>
-            <button class="btn btn-gold" data-goto="vip">Gold VIP</button>
+            <button class="btn btn-gold" data-goto="vip">VIP</button>
           </div>
         </div>
 
         <div class="stats">
           <div class="card stat">
-            <small>تحقيق الربح · Dokutime</small>
-            <div class="ring-wrap">
-              <svg class="ring" viewBox="0 0 74 74">
-                <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#30d158"/><stop offset="1" stop-color="#64d2ff"/>
-                </linearGradient></defs>
-                <circle class="track" cx="37" cy="37" r="32"/>
-                <circle class="prog" cx="37" cy="37" r="32"/>
-              </svg>
-              <div>
-                <div class="big">240</div>
-                <div class="sub">من 500 مشترك · 48%</div>
-              </div>
-            </div>
-            <div class="sub" style="margin-top:8px">باقي 260 مشترك للربح</div>
+            <small>خطتك اليوم</small>
+            <div class="big" id="homePlan">Free</div>
+            <div class="sub" id="homeLeft">باقي 3 من 3 عناوين اليوم</div>
+            <div class="bar"><i id="homeBar" style="width:100%"></i></div>
           </div>
           <div class="card stat">
-            <small>أفضل وقت للنشر</small>
-            <div class="big">19:00</div>
-            <div class="sub">Shorts كل نهار — الجمهور ديالك أنشط فهاد الوقت</div>
-            <div class="bar"><i style="width:86%"></i></div>
-            <div class="sub">ذروة النشاط 86%</div>
+            <small>حالة VIP</small>
+            <div class="big" id="homeVip">ماشي مفعّل</div>
+            <div class="sub" id="homeVipSub">الكود كيتحفظ فهاد الجهاز</div>
           </div>
-        </div>
-
-        <h2 class="sec">القنوات <small>Les Chaînes</small></h2>
-        <div class="chips">
-          <span class="chip"><span class="dot" style="background:linear-gradient(140deg,#ff9f0a,#ff375f)">D</span>Dokutime</span>
-          <span class="chip"><span class="dot" style="background:linear-gradient(140deg,#ffd60a,#b8860b)">G</span>The Goat Legacy</span>
-          <span class="chip"><span class="dot" style="background:linear-gradient(140deg,#bf5af2,#5e5ce6)">V</span>vegeta ego</span>
-          <span class="chip"><span class="dot" style="background:linear-gradient(140deg,#64d2ff,#0a84ff)">B</span>BRHOUMIX</span>
         </div>
 
         <h2 class="sec">أدوات سريعة <small>Quick Tools</small></h2>
         <div class="tool-grid">
           <button class="card tool" data-tool="titles">
             <span class="tic" style="background:linear-gradient(140deg,#bf5af2,#7c3aed)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
-            <b>مولد العناوين</b><span>عناوين وهوكات بالذكاء الاصطناعي</span>
+            <b>مولد العناوين</b><span>عناوين وهوكات جاهزة</span>
           </button>
           <button class="card tool" data-tool="seo">
             <span class="tic" style="background:linear-gradient(140deg,#30d158,#0d9488)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>
             <b>فحص SEO</b><span>نقاط العنوان قبل النشر</span>
+            <span class="lock-chip" data-vip-only>VIP</span>
           </button>
           <button class="card tool" data-tool="tags">
             <span class="tic" style="background:linear-gradient(140deg,#64d2ff,#0a84ff)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 4L7 20M17 4l-2 16M4 9h17M3 15h17"/></svg></span>
-            <b>الوسوم والهاشتاغات</b><span>أقصى 6 — كيف ديما</span>
+            <b>الوسوم والهاشتاغات</b><span>6 هاشتاغات فحدّ أقصى</span>
           </button>
           <button class="card tool" data-tool="thumb">
             <span class="tic" style="background:linear-gradient(140deg,#ffd60a,#ff9f0a)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8"/></svg></span>
             <b>نص الصورة المصغرة</b><span>معاينة كبيرة وواضحة</span>
+            <span class="lock-chip" data-vip-only>VIP</span>
           </button>
         </div>
 
-        <div class="tip">نصيحة: انشر الشورتس مع 19:00، خلّي الهاشتاغات 6 أو أقل، وفعّل إفصاح AI فكل فيديو.</div>
+        <div class="tip">نصيحة: انشر فالساعة اللي جمهورك أنشط فيها، خلّي الهاشتاغات 6 أو أقل، وفعّل إفصاح AI فكل فيديو.</div>
       </section>
 
       <!-- ===== TOOLS ===== -->
       <section class="view" id="view-tools">
         <div class="app-head">
           <div class="avatar">B</div>
-          <div class="who"><small>كل الأدوات · All Tools</small><b>أدوات النمو</b></div>
+          <div class="who"><small>كل الأدوات · All Tools</small><b>أدوات صانع المحتوى</b></div>
         </div>
-        <div class="tool-grid">
+        <div class="counter">
+          <span class="pill" id="planPill">Free</span>
+          <span id="toolsLeft">باقي 3 من 3 عناوين اليوم</span>
+        </div>
+        <div class="tool-grid" style="margin-top:12px">
           <button class="card tool" data-tool="titles">
             <span class="tic" style="background:linear-gradient(140deg,#bf5af2,#7c3aed)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
             <b>مولد العناوين</b><span>عناوين + هوكات</span>
@@ -401,6 +426,7 @@
           <button class="card tool" data-tool="seo">
             <span class="tic" style="background:linear-gradient(140deg,#30d158,#0d9488)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>
             <b>فحص SEO</b><span>نقاط العنوان /100</span>
+            <span class="lock-chip" data-vip-only>VIP</span>
           </button>
           <button class="card tool" data-tool="tags">
             <span class="tic" style="background:linear-gradient(140deg,#64d2ff,#0a84ff)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 4L7 20M17 4l-2 16M4 9h17M3 15h17"/></svg></span>
@@ -409,25 +435,34 @@
           <button class="card tool" data-tool="thumb">
             <span class="tic" style="background:linear-gradient(140deg,#ffd60a,#ff9f0a)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8"/></svg></span>
             <b>الصورة المصغرة</b><span>فحص النص والمعاينة</span>
+            <span class="lock-chip" data-vip-only>VIP</span>
           </button>
         </div>
 
         <div class="card panel" id="panel-titles">
           <h3>مولد العناوين والهوكات</h3>
-          <p class="hint">كتب الموضوع، واختار القناة — غادي نعطيك عناوين جاهزة للنسخ.</p>
+          <p class="hint">كتب الموضوع، واختار الستايل — غادي نعطيك عناوين وهوكات جاهزة للنسخ.</p>
           <div class="field"><label for="topic">الموضوع</label>
             <input id="topic" type="text" placeholder="مثال: سرّ بابل، رونالدو، فيجيتا…" autocomplete="off" /></div>
-          <div class="field"><label for="chanSel">القناة</label>
-            <select id="chanSel">
-              <option value="doku">Dokutime — وثائقيات</option>
-              <option value="goat">The Goat Legacy — كرة قدم</option>
-              <option value="vegeta">vegeta ego — أنمي</option>
+          <div class="field"><label for="chanName">قناتك أو مجالك (اختياري)</label>
+            <input id="chanName" type="text" placeholder="مثال: قناة وثائقيات، كورة، أنمي…" autocomplete="off" /></div>
+          <div class="field"><label for="styleSel">الستايل</label>
+            <select id="styleSel">
+              <option value="curious">فضول وسؤال</option>
+              <option value="story">قصة وحكاية</option>
+              <option value="numbers">أرقام وقوائم</option>
+              <option value="vs">مقارنة وتحدّي</option>
             </select></div>
           <button class="btn btn-primary" id="genTitles" style="width:100%">✦ توليد العناوين</button>
           <div class="out" id="titlesOut"></div>
         </div>
 
         <div class="card panel" id="panel-seo">
+          <div class="lockbox">
+            <div class="lk">🔒</div>
+            <p>فحص SEO متوفر فـ VIP. كتب العنوان وغادي نحسبو ليك النقاط ونقولو ليك شنو تصلح قبل النشر.</p>
+            <button class="btn btn-gold" data-goto="account">فعّل VIP بكود</button>
+          </div>
           <h3>فحص SEO للعنوان</h3>
           <p class="hint">لصق العنوان ديالك وغادي نحسب ليك النقاط ونقول ليك شنو تصلح.</p>
           <div class="field"><label for="seoTitle">العنوان</label>
@@ -438,7 +473,7 @@
 
         <div class="card panel" id="panel-tags">
           <h3>مولد الوسوم والهاشتاغات</h3>
-          <p class="hint">كتب كلمات مفتاحية مفصولة بفاصلة — كنرجع ليك 6 هاشتاغات كحد أقصى، كيف القاعدة ديالك.</p>
+          <p class="hint">كتب كلمات مفتاحية مفصولة بفاصلة — كنرجع ليك هاشتاغات جاهزة. 6 هو الحد الأقصى.</p>
           <div class="field"><label for="tagInput">الكلمات المفتاحية</label>
             <input id="tagInput" type="text" placeholder="رونالدو, أهداف, ريال مدريد…" autocomplete="off" /></div>
           <button class="btn btn-primary" id="genTags" style="width:100%">توليد الوسوم</button>
@@ -446,6 +481,11 @@
         </div>
 
         <div class="card panel" id="panel-thumb">
+          <div class="lockbox">
+            <div class="lk">🔒</div>
+            <p>نص الصورة المصغرة متوفر فـ VIP. كتب النص وغادي تشوفو كيف غادي يبان كبير وذهبي.</p>
+            <button class="btn btn-gold" data-goto="account">فعّل VIP بكود</button>
+          </div>
           <h3>نص الصورة المصغرة</h3>
           <p class="hint">كتب النص وغادي تشوفو كيف غادي يبان كبير وذهبي. كلمتين أو ثلاثة هو الأفضل للهاتف.</p>
           <div class="field"><label for="thumbText">النص</label>
@@ -455,48 +495,11 @@
         </div>
       </section>
 
-      <!-- ===== CHANNELS ===== -->
-      <section class="view" id="view-channels">
-        <div class="app-head">
-          <div class="avatar">B</div>
-          <div class="who"><small>كل القنوات فبلاصة وحدة</small><b>قنواتي</b></div>
-        </div>
-        <div class="chan-grid">
-          <a class="card chan" href="https://www.youtube.com/channel/UCzsMiQ8q-dRsiVC_Wt2i3eA" target="_blank" rel="noopener">
-            <span class="logo" style="background:linear-gradient(140deg,#ff9f0a,#ff375f)">D</span>
-            <span class="meta"><b>Dokutime Documentary</b><span>وثائقيات تاريخية — حضارات وأسرار من الماضي · 240/500 للربح</span></span>
-            <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></span>
-          </a>
-          <div class="card chan">
-            <span class="logo" style="background:linear-gradient(140deg,#ffd60a,#b8860b)">G</span>
-            <span class="meta"><b>The Goat Legacy</b><span>@thegoatlegacyy · كرة قدم — رونالدو، أرقام قياسية وألقاب</span></span>
-          </div>
-          <div class="card chan">
-            <span class="logo" style="background:linear-gradient(140deg,#bf5af2,#5e5ce6)">V</span>
-            <span class="meta"><b>vegeta ego</b><span>@VegetaEgoDB · دراغون بول — Ultra Ego وغوكو والأساطير</span></span>
-          </div>
-          <div class="card chan">
-            <span class="logo" style="background:linear-gradient(140deg,#64d2ff,#0a84ff)">B</span>
-            <span class="meta"><b>BRHOUMIX</b><span>@brhoumix00 · قناتك الثانية في يوتيوب</span></span>
-          </div>
-          <div class="card chan">
-            <span class="logo" style="background:linear-gradient(140deg,#25f4ee,#fe2c55)">T</span>
-            <span class="meta"><b>The Goat · TikTok</b><span>@ronaldoooo283 · صور وتعديلات كرة قدم كل نهار</span></span>
-          </div>
-          <a class="card chan" href="https://www.instagram.com/thegoatlegacy0/" target="_blank" rel="noopener">
-            <span class="logo" style="background:linear-gradient(140deg,#feda75,#d62976 55%,#962fbf)">IG</span>
-            <span class="meta"><b>The Goat Legacy · Instagram</b><span>@thegoatlegacy0 · ريلز ومنشورات وستوريات</span></span>
-            <span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></span>
-          </a>
-        </div>
-        <div class="tip">برنامج النشر: Shorts مع 19:00 كل نهار، وفيديو طويل مع 15:00. الهاشتاغات 6 أو أقل، وإفصاح AI فكل فيديو.</div>
-      </section>
-
       <!-- ===== VIP / PRICING ===== -->
       <section class="view" id="view-vip">
         <div class="app-head">
           <div class="avatar" style="background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.8), rgba(255,255,255,0) 42%),linear-gradient(140deg,#ffd60a,#ff9f0a); color:#3a2400">★</div>
-          <div class="who"><small>الأسعار · Pricing</small><b>اختر طريقك يا صانع المحتوى</b></div>
+          <div class="who"><small>الأسعار · Pricing</small><b>اختر طريقك</b></div>
         </div>
         <div class="seg" role="tablist" aria-label="مدة الاشتراك">
           <button id="segMonthly" class="on">شهري</button>
@@ -507,37 +510,64 @@
           <h3>Free</h3>
           <div class="price">$0 <small>/ للأبد</small></div>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> مولد عناوين ووسوم</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> فحص SEO للعنوان</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> قناة وحدة محفوظة</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> 3 توليدات عناوين كل نهار</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> 3 توليدات وسوم كل نهار (3 هاشتاغات)</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> معاينة نص الصورة المصغرة</li>
           </ul>
           <button class="btn btn-ghost plan-btn" data-plan="Free">الخطة الحالية</button>
         </div>
 
         <div class="card plan hot">
-          <span class="tag">الأكثر شعبية</span>
-          <h3>Pro</h3>
+          <span class="tag">بلا حدود</span>
+          <h3>VIP</h3>
           <div class="price"><span class="amount" data-monthly="$4.99" data-yearly="$49.99">$4.99</span> <small class="per">/ شهر</small></div>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> كل أدوات Free بلا حدود</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> صور مصغرة بالذكاء الاصطناعي</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> تحليلات وتتبع تحقيق الربح</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> بلا إعلانات</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> عناوين وهوكات بلا حدود</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> فحص SEO للعنوان</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> وسوم وهاشتاغات بلا حدود (حتى 6)</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> نص الصورة المصغرة</li>
           </ul>
-          <button class="btn btn-gold plan-btn" data-plan="Pro">الترقية إلى Pro</button>
+          <button class="btn btn-gold" id="vipCta" style="width:100%">فعّل VIP بكود</button>
+        </div>
+        <p style="color:var(--muted); font-size:13px; line-height:1.7; margin:4px 2px 0">الاشتراك كيتخلص عبر Gumroad، وكيوصلك كود فالإيميل باش تفتح VIP فهاد التطبيق. الثمن النهائي كيتحدد فصفحة المنتوج.</p>
+      </section>
+
+      <!-- ===== ACCOUNT ===== -->
+      <section class="view" id="view-account">
+        <div class="app-head">
+          <div class="avatar">B</div>
+          <div class="who"><small>الحساب · Account</small><b>خطتك و الكود</b></div>
         </div>
 
-        <div class="card plan">
-          <h3>Gold VIP</h3>
-          <div class="price"><span class="amount" data-monthly="$9.99" data-yearly="$99.99">$9.99</span> <small class="per">/ شهر</small></div>
-          <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> كل مزايا Pro</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> أدوات نمو متقدمة بالذكاء الاصطناعي</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> قنوات غير محدودة + أولوية الدعم</li>
-          </ul>
-          <button class="btn btn-primary plan-btn" data-plan="Gold VIP">الترقية إلى Gold VIP</button>
+        <div class="card">
+          <small style="color:var(--muted);font-size:12.5px;display:block;margin-bottom:6px">الخطة الحالية</small>
+          <div class="big" id="accPlan" style="font-size:27px;font-weight:800">Free</div>
+          <div class="sub" id="accPlanSub" style="color:var(--muted);font-size:12.5px;margin-top:4px">باقي 3 من 3 عناوين اليوم</div>
+          <div id="accVipBox" style="display:none;margin-top:12px">
+            <div class="msg ok show" style="margin-top:0">VIP مفعّل فهاد الجهاز ✓</div>
+            <button class="btn btn-ghost" id="vipOff" style="width:100%;margin-top:12px">خروج من VIP</button>
+          </div>
         </div>
-        <p style="color:var(--muted); font-size:13px; line-height:1.7; margin:4px 2px 0">هادو خطط مقترحة لنسخة المتجر: الاشتراكات كتخلص عبر Apple / Google، والتطبيق كياخد نسبة من كل اشتراك. النسخة التجريبية هنا للمعاينة فقط.</p>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 6px;font-size:17px">عندك كود VIP؟</h3>
+          <p class="hint" style="margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.6">دخّل الكود اللي وصلك من Gumroad وغادي يتفعّل VIP فهاد الجهاز.</p>
+          <div class="code-row">
+            <input id="vipCode" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <button class="btn btn-primary" id="vipActivate">فعّل</button>
+          </div>
+          <div class="msg" id="vipMsg"></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 12px;font-size:17px">كيفاش تاخد VIP</h3>
+          <ol class="steps">
+            <li><span class="n">1</span><span>شري الاشتراك من صفحة المنتوج فـ <a class="link-btn" id="gumroadLink" href="#" target="_blank" rel="noopener">Gumroad</a>.</span></li>
+            <li><span class="n">2</span><span>غادي يوصلك كود (license key) فالإيميل اللي خلّيتي.</span></li>
+            <li><span class="n">3</span><span>دخّل الكود هنا، وكيتفعّل VIP فهاد الجهاز بلا ما تعاودو كل مرة.</span></li>
+          </ol>
+          <div class="tip" style="margin-top:14px">الكود كيتحفظ غير فهاد الجهاز. إلا بدّلتي التيليفون، دخّل نفس الكود من جديد.</div>
+        </div>
       </section>
     </main>
 
@@ -550,13 +580,13 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.8 3.2-.6a4 4 0 0 1-5.2 4.4L8 21a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 1 1-3z"/></svg>
         الأدوات
       </button>
-      <button class="tab" data-view="channels">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="4"/><path d="M10 9.8v5.4l4.8-2.7z" fill="currentColor" stroke="none"/></svg>
-        القنوات
-      </button>
       <button class="tab" data-view="vip">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8z"/></svg>
         VIP
+      </button>
+      <button class="tab" data-view="account">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        حسابي
       </button>
     </nav>
     <div class="home-indicator"></div>
@@ -565,35 +595,55 @@
     <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
       <div class="grab"></div>
       <h3 id="sheetTitle">ثبّت BRHOUMIX على الآيفون ديالك</h3>
-      <p>هادي نسخة تجريبية للمعاينة. باش تولي عندك كتطبيق فالشاشة الرئيسية:</p>
+      <p>باش تولي عندك كتطبيق فالشاشة الرئيسية:</p>
       <ol>
         <li>افتح هاد الصفحة في <b>Safari</b> على الآيفون.</li>
         <li>ضغط على زر <b>المشاركة</b> (المربع مع السهم لفوق).</li>
         <li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم «إضافة».</li>
       </ol>
-      <p>أما نسخة <b>IPA</b> للنشر في App Store فخاصها Mac وحساب Apple Developer (99$ فالعام) — من بعد نقدرو نجهزوها بنفس هاد الواجهة.</p>
       <button class="btn btn-primary" id="sheetClose">فهمت، شكراً</button>
     </div>
   </div>
 </div>
 
 <script>
-(function(){
+/* ===== BRHOUMIX Studio — app logic (single file, no libraries) ===== */
+(function () {
   "use strict";
-  var $ = function(id){ return document.getElementById(id); };
 
-  /* clock */
-  function tick(){
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ------------------------------------------------------------------
+     CONFIG — يلي خاصك تعمره من بعد ما تصاوب المنتوج فGumroad:
+     1) GUMROAD_PRODUCT_PERMALINK = الـpermalink ديال المنتوج
+        (مثلا "brhoumix" إلا الرابط هو gumroad.com/l/brhoumix)
+     2) GUMROAD_URL = رابط صفحة الشراء اللي غادي يشوفو الناس
+     إلا خليتيهم خاويين، التفعيل كيمشي غير بالتحقق المحلي ديال شكل الكود.
+     ------------------------------------------------------------------ */
+  var GUMROAD_PRODUCT_PERMALINK = ""; // ← حط هنا permalink ديال المنتوج فGumroad
+  var GUMROAD_URL = "";               // ← حط هنا رابط الشراء فGumroad
+  var GUMROAD_VERIFY = "https://api.gumroad.com/v2/licenses/verify";
+
+  var FREE_TITLES_PER_DAY = 3;
+  var FREE_TAGS_PER_DAY = 3;
+  var FREE_TAGS_MAX = 3;
+  var VIP_TAGS_MAX = 6;
+
+  var VIP_KEY = "brhoumix.vip.v1";
+  var USE_KEY = "brhoumix.usage.v1";
+
+  /* ---------------- clock ---------------- */
+  function tick() {
     var d = new Date(), h = d.getHours() % 12; if (h === 0) h = 12;
     var m = ("0" + d.getMinutes()).slice(-2);
     $("clock").textContent = h + ":" + m;
   }
   tick(); setInterval(tick, 20000);
 
-  /* fish + bubbles in hero */
+  /* ---------------- hero decor ---------------- */
   var hero = document.querySelector(".hero");
   var fishSvg = '<svg width="46" height="24" viewBox="0 0 46 24" fill="rgba(160,220,255,.9)"><path d="M2 12c6-7 14-10 22-10 7 0 13 4 17 10-4 6-10 10-17 10-8 0-16-3-22-10z"/><path d="M4 12L0 5v14z" opacity=".8"/><circle cx="35" cy="10" r="1.8" fill="#0b1038"/></svg>';
-  [[26,16,17],[58,12,23],[78,20,13]].forEach(function(f,i){
+  [[26, 16, 17], [58, 12, 23], [78, 20, 13]].forEach(function (f, i) {
     var el = document.createElement("div");
     el.className = "fish";
     el.style.top = f[0] + "%";
@@ -604,7 +654,7 @@
     el.firstChild.setAttribute("width", f[1] * 2.4);
     hero.appendChild(el);
   });
-  for (var i = 0; i < 7; i++){
+  for (var i = 0; i < 7; i++) {
     var b = document.createElement("div");
     b.className = "bubble";
     var s = 5 + Math.random() * 9;
@@ -615,116 +665,239 @@
     hero.appendChild(b);
   }
 
-  /* toast */
+  /* ---------------- toast ---------------- */
   var toastTimer;
-  function toast(msg){
+  function toast(msg) {
     var t = $("toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1900);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
   }
 
-  /* tabs */
-  function goto(view){
-    document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + view); });
-    document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on", t.dataset.view === view); });
+  /* ---------------- navigation ---------------- */
+  function goto(view) {
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.toggle("active", v.id === "view-" + view); });
+    document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.dataset.view === view); });
     $("screen").scrollTop = 0;
   }
-  document.querySelectorAll(".tab").forEach(function(t){
-    t.addEventListener("click", function(){ goto(t.dataset.view); });
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () { goto(t.dataset.view); });
   });
-  document.querySelectorAll("[data-goto]").forEach(function(el){
-    el.addEventListener("click", function(){ goto(el.dataset.goto); });
+  document.querySelectorAll("[data-goto]").forEach(function (el) {
+    el.addEventListener("click", function () { goto(el.dataset.goto); });
   });
 
-  /* tool panels */
-  function openTool(name){
+  function openTool(name) {
     goto("tools");
-    document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("open", p.id === "panel-" + name); });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("open", p.id === "panel-" + name); });
     var panel = $("panel-" + name);
-    setTimeout(function(){ panel.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+    setTimeout(function () { panel.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
   }
-  document.querySelectorAll("[data-tool]").forEach(function(el){
-    el.addEventListener("click", function(){ openTool(el.dataset.tool); });
+  document.querySelectorAll("[data-tool]").forEach(function (el) {
+    el.addEventListener("click", function () { openTool(el.dataset.tool); });
   });
 
-  /* copy helper */
-  function copyText(text, btn){
-    function done(){ if (btn) btn.textContent = "تنسخ ✓"; toast("تنسخ ✓"); setTimeout(function(){ if (btn) btn.textContent = "نسخ"; }, 1600); }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  /* ---------------- copy ---------------- */
+  function copyText(text, btn) {
+    function done() { if (btn) { btn.textContent = "تنسخ ✓"; setTimeout(function () { if (btn) btn.textContent = "نسخ"; }, 1600); } toast("تنسخ ✓"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
     } else fallback();
-    function fallback(){
+    function fallback() {
       var ta = document.createElement("textarea");
       ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch(e){ toast("النسخ ما خدمش هنا"); }
+      try { document.execCommand("copy"); done(); } catch (e) { toast("النسخ ما خدمش هنا"); }
       document.body.removeChild(ta);
     }
   }
-  function outRow(text){
+  function outRow(text) {
     var row = document.createElement("div"); row.className = "out-row";
     var span = document.createElement("span"); span.className = "txt"; span.textContent = text;
     var btn = document.createElement("button"); btn.className = "copy-btn"; btn.textContent = "نسخ";
-    btn.addEventListener("click", function(){ copyText(text, btn); });
+    btn.addEventListener("click", function () { copyText(text, btn); });
     row.appendChild(span); row.appendChild(btn);
     return row;
   }
+  function note(text) {
+    var n = document.createElement("div");
+    n.style.cssText = "color:var(--muted);font-size:13px;padding:2px 4px;line-height:1.6";
+    n.textContent = text;
+    return n;
+  }
 
-  /* title generator */
-  var templates = {
-    doku: [
-      "ما سرّ {t}؟ الحقيقة التي أخفوها عنك",
-      "{t} | القصة الكاملة التي لم تُروَ من قبل",
-      "كيف غيّر {t} مجرى التاريخ؟",
-      "7 حقائق صادمة عن {t} لن تصدقها",
-      "{t}… النهاية التي لم يتوقعها أحد"
-    ],
-    goat: [
-      "{t} — أرقام لا يستطيع أحد كسرها",
-      "لماذا {t} هو الأعظم في التاريخ؟",
-      "{t} ضد الجميع | من يفوز؟",
-      "999 IQ — لحظات عبقرية من {t}",
-      "{t}… الطريق إلى 1000 هدف"
-    ],
-    vegeta: [
-      "{t} — القوة الحقيقية لا تأتي من الغضب",
-      "{t} Ultra Ego | التحول الأقوى",
-      "لماذا {t} لا يستسلم أبداً؟",
-      "{t} ضد الجميع — القتال الكامل",
-      "سرّ قوة {t} الذي لم يلاحظه أحد"
-    ]
-  };
-  $("genTitles").addEventListener("click", function(){
-    var topic = $("topic").value.trim();
-    var out = $("titlesOut"); out.innerHTML = "";
-    if (!topic){ toast("كتب الموضوع أولاً"); $("topic").focus(); return; }
-    templates[$("chanSel").value].forEach(function(tpl){
-      out.appendChild(outRow(tpl.replace("{t}", topic)));
+  /* ---------------- plan + usage state ---------------- */
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function readJSON(k) {
+    try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; }
+  }
+  function writeJSON(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+
+  var vipState = readJSON(VIP_KEY);
+  if (!vipState || typeof vipState !== "object") vipState = null;
+
+  function isVip() { return !!(vipState && vipState.active); }
+
+  function usage() {
+    var u = readJSON(USE_KEY);
+    if (!u || u.day !== todayKey()) { u = { day: todayKey(), titles: 0, tags: 0 }; writeJSON(USE_KEY, u); }
+    return u;
+  }
+  function bump(field) {
+    var u = usage(); u[field] = (u[field] || 0) + 1; writeJSON(USE_KEY, u);
+    return u;
+  }
+
+  function titlesLeft() { return isVip() ? Infinity : Math.max(0, FREE_TITLES_PER_DAY - usage().titles); }
+  function tagsLeft() { return isVip() ? Infinity : Math.max(0, FREE_TAGS_PER_DAY - usage().tags); }
+
+  function leftText() {
+    if (isVip()) return "VIP — بلا حدود";
+    return "باقي " + titlesLeft() + " من " + FREE_TITLES_PER_DAY + " عناوين اليوم";
+  }
+
+  function refresh() {
+    var vip = isVip();
+    $("homePlan").textContent = vip ? "VIP" : "Free";
+    $("homeLeft").textContent = leftText();
+    $("homeBar").style.width = vip ? "100%" : Math.round(titlesLeft() / FREE_TITLES_PER_DAY * 100) + "%";
+    $("homeVip").textContent = vip ? "مفعّل" : "ماشي مفعّل";
+    $("homeVipSub").textContent = vip ? "مفتوح بكود" : "الكود كيتحفظ فهاد الجهاز";
+    $("planPill").textContent = vip ? "VIP" : "Free";
+    $("planPill").className = "pill" + (vip ? " vip" : "");
+    $("toolsLeft").textContent = leftText();
+    $("accPlan").textContent = vip ? "VIP" : "Free";
+    $("accPlanSub").textContent = leftText() + (vip ? "" : " · باقي " + tagsLeft() + " من " + FREE_TAGS_PER_DAY + " وسوم");
+    $("accVipBox").style.display = vip ? "block" : "none";
+    document.querySelectorAll(".panel").forEach(function (p) {
+      if (p.querySelector(".lockbox")) p.classList.toggle("locked", !vip);
     });
+    document.querySelectorAll("[data-vip-only]").forEach(function (el) {
+      el.style.display = vip ? "none" : "inline-flex";
+    });
+    var gl = $("gumroadLink");
+    if (GUMROAD_URL) { gl.href = GUMROAD_URL; } else { gl.href = "#"; }
+  }
+
+  /* ---------------- title / hook generator ---------------- */
+  var STYLES = {
+    curious: {
+      titles: [
+        "ما سرّ {t}؟ الحقيقة اللي ما كيعرفهاش الجميع",
+        "لماذا {t} كيقلب كلشي؟",
+        "شنو كيوقع إلا كان {t}؟",
+        "{t}… القصة الكاملة اللي ما تروات",
+        "الحقيقة على {t} اللي خباوها عليك"
+      ],
+      withChannel: ["{c} | ما سرّ {t}؟"],
+      hooks: [
+        "تبدأ بجملة واحدة: «{t} — وهاد الشي اللي ما كيقولوهش ليك».",
+        "سؤال فالأول: «واش عمرك فكرتي فـ{t}؟»"
+      ]
+    },
+    story: {
+      titles: [
+        "{t}: الحكاية من البداية حتى النهاية",
+        "كيفاش بدا كلشي مع {t}",
+        "{t} — النهاية اللي ما كان حد كيتوقعها",
+        "القصة اللي بدات بـ{t} و سالات بشكل غريب",
+        "نهار واحد بدّل كلشي: {t}"
+      ],
+      withChannel: ["{c} يحكي ليك: {t}"],
+      hooks: [
+        "بدا باللحظة: «كلشي بدا فنهار عادي… حتى وقع {t}».",
+        "خلي المشاهد يستنى: «وفالآخر، {t} كان السبب»."
+      ]
+    },
+    numbers: {
+      titles: [
+        "7 حقائق على {t} ما غاديش تصدقها",
+        "3 أسباب كتخلي {t} مختلف على كلشي",
+        "{t} بالأرقام: 5 حوايج ما كيعرفهاش حد",
+        "10 دقائق باش تفهم {t}",
+        "أول 5 حوايج كيوقعو منين كيكون {t}"
+      ],
+      withChannel: ["{c}: 5 أرقام على {t}"],
+      hooks: [
+        "بدا بالرقم: «3 حوايج على {t}، والثالثة هي المفاجأة».",
+        "قول للمشاهد: «بقى حتى الآخر، الرقم الأخير على {t} صادم»."
+      ]
+    },
+    vs: {
+      titles: [
+        "{t} ضد الجميع — من كيربح؟",
+        "{t} ولا العكس؟ المقارنة الكاملة",
+        "{t}: شنو كيميزو على الباقي؟",
+        "واش {t} فعلاً أقوى؟ التجربة",
+        "{t} مقابل البدائل — الحقيقة بلا مكياج"
+      ],
+      withChannel: ["{c} | {t} ضد الجميع"],
+      hooks: [
+        "طرح التحدي: «{t} ولا البديل؟ خلينا نقارنو».",
+        "بدا بالمقارنة: «واحد كيقول {t}، الآخر كيقول لا — شكون عندو الحق؟»"
+      ]
+    }
+  };
+
+  function fill(tpl, topic, channel) {
+    return tpl.replace(/\{t\}/g, topic).replace(/\{c\}/g, channel);
+  }
+
+  $("genTitles").addEventListener("click", function () {
+    var topic = $("topic").value.trim();
+    var channel = $("chanName").value.trim();
+    var out = $("titlesOut");
+    if (!topic) { toast("كتب الموضوع أولاً"); $("topic").focus(); return; }
+    if (titlesLeft() <= 0) {
+      out.innerHTML = "";
+      out.appendChild(note("سالاو ليك " + FREE_TITLES_PER_DAY + " عناوين اليوم. VIP كيعطيك بلا حدود."));
+      var b = document.createElement("button");
+      b.className = "btn btn-gold"; b.style.width = "100%"; b.textContent = "فعّل VIP بكود";
+      b.addEventListener("click", function () { goto("account"); });
+      out.appendChild(b);
+      toast("وصلتي للحد اليومي ديال Free");
+      return;
+    }
+    var set = STYLES[$("styleSel").value] || STYLES.curious;
+    var lines = set.titles.map(function (t) { return fill(t, topic, channel); });
+    if (channel) lines = lines.concat(set.withChannel.map(function (t) { return fill(t, topic, channel); }));
+    out.innerHTML = "";
+    lines.forEach(function (line) { out.appendChild(outRow(line)); });
+    set.hooks.forEach(function (h) { out.appendChild(outRow(fill(h, topic, channel))); });
+    if (!isVip()) {
+      var u = bump("titles");
+      out.appendChild(note("باقي ليك " + Math.max(0, FREE_TITLES_PER_DAY - u.titles) + " من " + FREE_TITLES_PER_DAY + " عناوين اليوم (Free)."));
+    }
+    refresh();
   });
 
-  /* SEO checker */
-  $("checkSeo").addEventListener("click", function(){
+  /* ---------------- SEO check (VIP) ---------------- */
+  $("checkSeo").addEventListener("click", function () {
+    if (!isVip()) { goto("account"); toast("فحص SEO خاصو VIP"); return; }
     var title = $("seoTitle").value.trim();
     var out = $("seoOut"); out.innerHTML = "";
-    if (!title){ toast("كتب العنوان أولاً"); $("seoTitle").focus(); return; }
+    if (!title) { toast("كتب العنوان أولاً"); $("seoTitle").focus(); return; }
     var words = title.split(/\s+/).filter(Boolean);
-    var power = ["سر","حقيقة","لماذا","كيف","أقوى","الأعظم","صادمة","لن تصدق","كاملة","999","1000","why","how","secret","best","top"];
+    var power = ["سر", "حقيقة", "لماذا", "كيف", "أقوى", "الأعظم", "صادمة", "لن تصدق", "كاملة", "999", "1000", "why", "how", "secret", "best", "top"];
     var checks = [
       { ok: title.length >= 30 && title.length <= 70, label: "الطول مناسب (30–70 حرف) — عندك " + title.length },
       { ok: /\d/.test(title), label: "فيه رقم كيجذب العين (مثال: 7، 999)" },
       { ok: /[؟?]/.test(title), label: "فيه سؤال كيخلق الفضول" },
-      { ok: power.some(function(w){ return title.toLowerCase().indexOf(w) !== -1; }), label: "فيه كلمة قوية (سرّ، لماذا، الأعظم…)" },
+      { ok: power.some(function (w) { return title.toLowerCase().indexOf(w) !== -1; }), label: "فيه كلمة قوية (سرّ، لماذا، الأعظم…)" },
       { ok: words.length >= 4 && words.length <= 12, label: "عدد الكلمات متوازن (4–12) — عندك " + words.length },
       { ok: title.indexOf("#") === -1, label: "بلا هاشتاغات فالعنوان (خليهم للوصف)" }
     ];
-    var score = Math.round(checks.filter(function(c){ return c.ok; }).length / checks.length * 100);
+    var score = Math.round(checks.filter(function (c) { return c.ok; }).length / checks.length * 100);
     var head = document.createElement("div");
     head.style.textAlign = "center"; head.style.padding = "6px 0 10px";
     head.innerHTML = '<div class="score-num" style="color:' + (score >= 80 ? "#30d158" : score >= 50 ? "#ffd60a" : "#ff6482") + '">' + score + '<small style="font-size:17px;color:var(--muted)">/100</small></div>' +
       '<div style="color:var(--muted);font-size:13.5px">' + (score >= 80 ? "ممتاز — جاهز للنشر" : score >= 50 ? "مزيان — صلّح النقاط الحمراء" : "ضعيف — عاود صياغتو") + "</div>";
     out.appendChild(head);
-    checks.forEach(function(c){
+    checks.forEach(function (c) {
       var row = document.createElement("div");
       row.className = "check " + (c.ok ? "ok" : "no");
       row.innerHTML = '<span class="mark">' + (c.ok ? "✓" : "!") + "</span><span></span>";
@@ -733,24 +906,38 @@
     });
   });
 
-  /* tags generator */
-  $("genTags").addEventListener("click", function(){
+  /* ---------------- tags ---------------- */
+  $("genTags").addEventListener("click", function () {
     var raw = $("tagInput").value.trim();
-    var out = $("tagsOut"); out.innerHTML = "";
-    if (!raw){ toast("كتب الكلمات المفتاحية أولاً"); $("tagInput").focus(); return; }
-    var tags = raw.split(/[,،\n]+/).map(function(s){ return s.trim().replace(/\s+/g, "_"); })
-      .filter(Boolean).slice(0, 6)
-      .map(function(s){ return "#" + s.replace(/^#/, ""); });
+    var out = $("tagsOut");
+    if (!raw) { toast("كتب الكلمات المفتاحية أولاً"); $("tagInput").focus(); return; }
+    if (tagsLeft() <= 0) {
+      out.innerHTML = "";
+      out.appendChild(note("سالاو ليك " + FREE_TAGS_PER_DAY + " توليدات وسوم اليوم. VIP كيعطيك بلا حدود."));
+      var b = document.createElement("button");
+      b.className = "btn btn-gold"; b.style.width = "100%"; b.textContent = "فعّل VIP بكود";
+      b.addEventListener("click", function () { goto("account"); });
+      out.appendChild(b);
+      toast("وصلتي للحد اليومي ديال Free");
+      return;
+    }
+    var max = isVip() ? VIP_TAGS_MAX : FREE_TAGS_MAX;
+    var tags = raw.split(/[,،\n]+/).map(function (s) { return s.trim().replace(/\s+/g, "_"); })
+      .filter(Boolean).slice(0, max)
+      .map(function (s) { return "#" + s.replace(/^#/, ""); });
+    out.innerHTML = "";
     out.appendChild(outRow(tags.join(" ")));
-    var note = document.createElement("div");
-    note.style.cssText = "color:var(--muted);font-size:13px;padding:2px 4px";
-    note.textContent = tags.length + " هاشتاغات — فحدّ القاعدة ديالك (6 أو أقل) ✓";
-    out.appendChild(note);
+    out.appendChild(note(tags.length + " هاشتاغات" + (isVip() ? " — VIP بلا حدود" : " — فحدّ Free (3)") + " ✓"));
+    if (!isVip()) {
+      var u = bump("tags");
+      out.appendChild(note("باقي ليك " + Math.max(0, FREE_TAGS_PER_DAY - u.tags) + " من " + FREE_TAGS_PER_DAY + " توليدات وسوم اليوم."));
+    }
+    refresh();
   });
 
-  /* thumbnail text */
+  /* ---------------- thumbnail text (VIP) ---------------- */
   var thumbInput = $("thumbText");
-  thumbInput.addEventListener("input", function(){
+  thumbInput.addEventListener("input", function () {
     var v = thumbInput.value.trim();
     $("thumbPreview").textContent = v || "999 IQ";
     var n = v ? v.split(/\s+/).filter(Boolean).length : 2;
@@ -760,42 +947,153 @@
                n + " كلمات — بزاف! خلّي غير 2–3 كلمات للصورة المصغرة";
   });
 
-  /* pricing toggle */
-  function setBilling(yearly){
+  /* ---------------- pricing toggle ---------------- */
+  function setBilling(yearly) {
     $("segMonthly").classList.toggle("on", !yearly);
     $("segYearly").classList.toggle("on", yearly);
-    document.querySelectorAll(".amount").forEach(function(a){
+    document.querySelectorAll(".amount").forEach(function (a) {
       a.textContent = yearly ? a.dataset.yearly : a.dataset.monthly;
     });
-    document.querySelectorAll(".per").forEach(function(p){ p.textContent = yearly ? "/ عام" : "/ شهر"; });
+    document.querySelectorAll(".per").forEach(function (p) { p.textContent = yearly ? "/ عام" : "/ شهر"; });
   }
-  $("segMonthly").addEventListener("click", function(){ setBilling(false); });
-  $("segYearly").addEventListener("click", function(){ setBilling(true); });
-  document.querySelectorAll(".plan-btn").forEach(function(b){
-    b.addEventListener("click", function(){
-      toast(b.dataset.plan === "Free" ? "هادي خطتك الحالية" : "خطة " + b.dataset.plan + " — غادي تتفعل فنسخة المتجر");
+  $("segMonthly").addEventListener("click", function () { setBilling(false); });
+  $("segYearly").addEventListener("click", function () { setBilling(true); });
+  document.querySelectorAll(".plan-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.plan === "Free") { toast("هادي خطتك الحالية"); }
+      else { goto("account"); }
     });
   });
+  $("vipCta").addEventListener("click", function () {
+    goto("account");
+    setTimeout(function () { $("vipCode").focus(); }, 200);
+  });
 
-  /* install sheet */
+  /* ---------------- VIP code activation ---------------- */
+  function msg(kind, text) {
+    var m = $("vipMsg");
+    m.className = "msg show " + kind;
+    m.textContent = text;
+  }
+  function clearMsg() { var m = $("vipMsg"); m.className = "msg"; m.textContent = ""; }
+
+  function normalize(code) {
+    return (code || "").toUpperCase().replace(/\s+/g, "").replace(/[^A-Z0-9-]/g, "");
+  }
+
+  /* تحقق محلي ديال شكل الكود — كيتستعمل غير منين Gumroad ما مربوطش أو ما جاوبش.
+     الصيغة: BRHX-AAAA-BBBB-CCCC  حيث CCCC = checksum ديال AAAA+BBBB */
+  function localChecksum(part) {
+    var h = 0;
+    for (var i = 0; i < part.length; i++) h = (h * 33 + part.charCodeAt(i)) % 1679616;
+    var s = h.toString(36).toUpperCase();
+    while (s.length < 4) s = "0" + s;
+    return s;
+  }
+  function localCheck(code) {
+    var m = /^BRHX-([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(code);
+    if (!m) return false;
+    return localChecksum(m[1] + m[2]) === m[3];
+  }
+
+  function activateVip(code, via) {
+    vipState = { active: true, code: code, via: via, at: new Date().toISOString() };
+    writeJSON(VIP_KEY, vipState);
+    refresh();
+  }
+
+  /* ===== مكان التحقق الحقيقي من Gumroad =====
+     كيتبع https://gumroad.com/api#licenses : POST product_permalink + license_key.
+     إلا كان المنتوج مربوط و Gumroad جاوب، الحكم ديالو هو اللي كيتطبق.
+     إلا ما كانش مربوط أو الشبكة ما خدمتش، كنرجعو للتحقق المحلي ديال شكل الكود.
+     ملاحظة للمستقبل: إلا بغيتي تحقق قوي 100% بلا ما يبان المفتاح،
+     دير proxy صغير (Cloudflare Worker) كيدير نفس الطلب من السيرفر. */
+  function verifyWithGumroad(code) {
+    if (!GUMROAD_PRODUCT_PERMALINK) return Promise.reject({ reason: "noconfig" });
+    var body = "product_permalink=" + encodeURIComponent(GUMROAD_PRODUCT_PERMALINK) +
+               "&license_key=" + encodeURIComponent(code);
+    return fetch(GUMROAD_VERIFY, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: body
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, json: j }; });
+    }).then(function (res) {
+      var j = res.json || {};
+      if (j.success === true) {
+        var p = j.purchase || {};
+        if (p.refunded || p.chargebacked || p.subscription_cancelled_at) return { ok: false, reason: "inactive" };
+        return { ok: true, via: "gumroad" };
+      }
+      if (res.status === 404 || j.success === false) return { ok: false, reason: "invalid" };
+      return { ok: false, reason: "error" };
+    });
+  }
+
+  var busy = false;
+  function activate() {
+    if (busy) return;
+    var raw = $("vipCode").value;
+    var code = normalize(raw);
+    clearMsg();
+    if (!code) { msg("err", "دخّل الكود أولاً."); $("vipCode").focus(); return; }
+    if (isVip()) { msg("ok", "VIP مفعّل من قبل فهاد الجهاز ✓"); return; }
+    busy = true;
+    $("vipActivate").textContent = "كنتحقق…";
+
+    verifyWithGumroad(code).then(function (res) {
+      if (res.ok) { activateVip(code, "gumroad"); msg("ok", "تم تفعيل VIP ✓ (تحقق من Gumroad)"); toast("VIP مفعّل ✓"); }
+      else if (res.reason === "invalid") { msg("err", "هاد الكود ما لقيناهش أو ما بقاش صالح. عاود شوف الإيميل ديال Gumroad."); }
+      else if (res.reason === "inactive") { msg("err", "هاد الكود متوقف (مسترجع ولا ملغى)."); }
+      else { msg("warn", "ما قدرناش نتأكدو من Gumroad دابا. عاود جرّب من بعد."); }
+    }).catch(function (err) {
+      var reason = err && err.reason;
+      if (reason === "noconfig" || reason === "network") {
+        if (localCheck(code)) {
+          activateVip(code, "local");
+          msg("warn", "تم تفعيل VIP ✓ (تحقق محلي ديال شكل الكود — التحقق من Gumroad غادي يتفعّل ملي يتزاد رابط المنتوج).");
+          toast("VIP مفعّل ✓");
+        } else {
+          msg("err", "الكود ما بقاش صالح. تأكد منو وعاود جرّب، ولا تواصل مع الدعم.");
+        }
+      } else {
+        msg("err", "وقع مشكل فالتحقق. عاود جرّب من بعد.");
+      }
+    }).then(function () {
+      busy = false;
+      $("vipActivate").textContent = "فعّل";
+    });
+  }
+  $("vipActivate").addEventListener("click", activate);
+  $("vipCode").addEventListener("keydown", function (e) { if (e.key === "Enter") activate(); });
+  $("vipOff").addEventListener("click", function () {
+    vipState = null;
+    try { localStorage.removeItem(VIP_KEY); } catch (e) {}
+    $("vipCode").value = "";
+    clearMsg();
+    refresh();
+    toast("تخرجت من VIP");
+  });
+
+  /* ---------------- install sheet ---------------- */
   var sheetTimer;
-  function sheet(open){
+  function sheet(open) {
     var s = $("sheet");
     clearTimeout(sheetTimer);
-    if (open){
-      s.hidden = false;
-      void s.offsetHeight;
-      s.classList.add("open");
-    } else {
-      s.classList.remove("open");
-      sheetTimer = setTimeout(function(){ s.hidden = true; }, 360);
-    }
+    if (open) { s.hidden = false; void s.offsetHeight; s.classList.add("open"); }
+    else { s.classList.remove("open"); sheetTimer = setTimeout(function () { s.hidden = true; }, 360); }
     $("sheetBack").classList.toggle("open", open);
   }
-  $("installBtn").addEventListener("click", function(){ sheet(true); });
-  $("sheetClose").addEventListener("click", function(){ sheet(false); });
-  $("sheetBack").addEventListener("click", function(){ sheet(false); });
+  $("installBtn").addEventListener("click", function () { sheet(true); });
+  $("sheetClose").addEventListener("click", function () { sheet(false); });
+  $("sheetBack").addEventListener("click", function () { sheet(false); });
+
+  /* ---------------- boot ---------------- */
+  usage();
+  refresh();
+  if (!GUMROAD_URL) { $("gumroadLink").style.opacity = ".6"; $("gumroadLink").title = "رابط المنتوج غادي يتزاد قريباً"; }
 })();
+
 </script>
 </body>
 </html>
