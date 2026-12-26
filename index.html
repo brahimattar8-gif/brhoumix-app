@@ -4,8 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
-<link rel="apple-touch-icon" href="icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -278,7 +279,6 @@
   }
   .toast.show{ transform:translate(-50%,0); visibility:visible; }
   @media (min-width:900px){ .toast{ top:54px; } }
-</style>
 <style>
   /* ---------- VIP gating additions ---------- */
   .tool{ position:relative; }
@@ -318,7 +318,9 @@
     flex:0 0 auto; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
     font-weight:800; font-size:13px; background:linear-gradient(140deg,var(--cyan),var(--violet)); color:#fff;
   }
+  a.btn{ text-decoration:none; cursor:pointer; }
   .link-btn{ color:var(--cyan); font-weight:700; text-decoration:none; border-bottom:1px dashed rgba(100,210,255,.5); }
+
 </style>
 </head>
 <body>
@@ -502,11 +504,6 @@
           <div class="avatar" style="background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.8), rgba(255,255,255,0) 42%),linear-gradient(140deg,#ffd60a,#ff9f0a); color:#3a2400">★</div>
           <div class="who"><small>الأسعار · Pricing</small><b>اختر طريقك</b></div>
         </div>
-        <div class="seg" role="tablist" aria-label="مدة الاشتراك">
-          <button id="segMonthly" class="on">شهري</button>
-          <button id="segYearly">سنوي · خصم 17%</button>
-        </div>
-
         <div class="card plan">
           <h3>Free</h3>
           <div class="price">$0 <small>/ للأبد</small></div>
@@ -521,16 +518,17 @@
         <div class="card plan hot">
           <span class="tag">بلا حدود</span>
           <h3>VIP</h3>
-          <div class="price"><span class="amount" data-monthly="$4.99" data-yearly="$49.99">$4.99</span> <small class="per">/ شهر</small></div>
+          <div class="price">$9.99 <small>/ مرة وحدة · بلا اشتراك</small></div>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> عناوين وهوكات بلا حدود</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> فحص SEO للعنوان</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> وسوم وهاشتاغات بلا حدود (حتى 6)</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd60a" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> نص الصورة المصغرة</li>
           </ul>
-          <button class="btn btn-gold" id="vipCta" style="width:100%">فعّل VIP بكود</button>
+          <a class="btn btn-gold" id="buyVip" href="https://brahimattar.gumroad.com/l/brhoumix-vip" target="_blank" rel="noopener" style="width:100%">شري VIP — $9.99</a>
+          <button class="btn btn-ghost" id="vipCta" style="width:100%;margin-top:9px">عندك كود؟ فعّلو</button>
         </div>
-        <p style="color:var(--muted); font-size:13px; line-height:1.7; margin:4px 2px 0">الاشتراك كيتخلص عبر Gumroad، وكيوصلك كود فالإيميل باش تفتح VIP فهاد التطبيق. الثمن النهائي كيتحدد فصفحة المنتوج.</p>
+        <p style="color:var(--muted); font-size:13px; line-height:1.7; margin:4px 2px 0">الدفع مرة وحدة: $9.99 عبر Gumroad، وكيوصلك كود فالإيميل باش تفتح VIP فهاد التطبيق. الثمن النهائي كيبان فصفحة المنتوج قبل الخلاص.</p>
       </section>
 
       <!-- ===== ACCOUNT ===== -->
@@ -555,7 +553,7 @@
           <h3 style="margin:0 0 6px;font-size:17px">عندك كود VIP؟</h3>
           <p class="hint" style="margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.6">دخّل الكود اللي وصلك من Gumroad وغادي يتفعّل VIP فهاد الجهاز.</p>
           <div class="code-row">
-            <input id="vipCode" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <input id="vipCode" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" />
             <button class="btn btn-primary" id="vipActivate">فعّل</button>
           </div>
           <div class="msg" id="vipMsg"></div>
@@ -564,7 +562,7 @@
         <div class="card" style="margin-top:12px">
           <h3 style="margin:0 0 12px;font-size:17px">كيفاش تاخد VIP</h3>
           <ol class="steps">
-            <li><span class="n">1</span><span>شري الاشتراك من صفحة المنتوج فـ <a class="link-btn" id="gumroadLink" href="#" target="_blank" rel="noopener">Gumroad</a>.</span></li>
+            <li><span class="n">1</span><span>شري VIP مرة وحدة ($9.99) من صفحة المنتوج فـ <a class="link-btn" id="gumroadLink" href="https://brahimattar.gumroad.com/l/brhoumix-vip" target="_blank" rel="noopener">Gumroad</a>.</span></li>
             <li><span class="n">2</span><span>غادي يوصلك كود (license key) فالإيميل اللي خلّيتي.</span></li>
             <li><span class="n">3</span><span>دخّل الكود هنا، وكيتفعّل VIP فهاد الجهاز بلا ما تعاودو كل مرة.</span></li>
           </ol>
@@ -616,14 +614,11 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ------------------------------------------------------------------
-     CONFIG — يلي خاصك تعمره من بعد ما تصاوب المنتوج فGumroad:
-     1) GUMROAD_PRODUCT_PERMALINK = الـpermalink ديال المنتوج
-        (مثلا "brhoumix" إلا الرابط هو gumroad.com/l/brhoumix)
-     2) GUMROAD_URL = رابط صفحة الشراء اللي غادي يشوفو الناس
-     إلا خليتيهم خاويين، التفعيل كيمشي غير بالتحقق المحلي ديال شكل الكود.
+     CONFIG — منتوج VIP فGumroad: منتج واحد، دفع مرة وحدة، $9.99.
+     product_id (ماشي permalink) + license_key، والتحقق كيتم عند Gumroad.
      ------------------------------------------------------------------ */
-  var GUMROAD_PRODUCT_PERMALINK = ""; // ← حط هنا permalink ديال المنتوج فGumroad
-  var GUMROAD_URL = "";               // ← حط هنا رابط الشراء فGumroad
+  var GUMROAD_PRODUCT_ID = "EVEfs2Vc0U-xvTAruCb4_A==";
+  var GUMROAD_URL = "https://brahimattar.gumroad.com/l/brhoumix-vip";
   var GUMROAD_VERIFY = "https://api.gumroad.com/v2/licenses/verify";
 
   var FREE_TITLES_PER_DAY = 3;
@@ -782,10 +777,11 @@
       el.style.display = vip ? "none" : "inline-flex";
     });
     $("freePlanBtn").textContent = vip ? "خطة مجانية" : "الخطة الحالية";
-    $("vipCta").textContent = vip ? "VIP مفعّل ✓" : "فعّل VIP بكود";
+    $("vipCta").textContent = vip ? "VIP مفعّل ✓" : "عندك كود؟ فعّلو";
     $("codeCard").style.display = vip ? "none" : "block";
-    var gl = $("gumroadLink");
-    if (GUMROAD_URL) { gl.href = GUMROAD_URL; } else { gl.href = "#"; }
+    $("gumroadLink").href = GUMROAD_URL;
+    var bv = $("buyVip");
+    if (bv) { bv.style.display = vip ? "none" : "inline-flex"; bv.href = GUMROAD_URL; }
   }
 
   /* ---------------- title / hook generator ---------------- */
@@ -954,17 +950,7 @@
                n + " كلمات — بزاف! خلّي غير 2–3 كلمات للصورة المصغرة";
   });
 
-  /* ---------------- pricing toggle ---------------- */
-  function setBilling(yearly) {
-    $("segMonthly").classList.toggle("on", !yearly);
-    $("segYearly").classList.toggle("on", yearly);
-    document.querySelectorAll(".amount").forEach(function (a) {
-      a.textContent = yearly ? a.dataset.yearly : a.dataset.monthly;
-    });
-    document.querySelectorAll(".per").forEach(function (p) { p.textContent = yearly ? "/ عام" : "/ شهر"; });
-  }
-  $("segMonthly").addEventListener("click", function () { setBilling(false); });
-  $("segYearly").addEventListener("click", function () { setBilling(true); });
+  /* ---------------- plan buttons ---------------- */
   document.querySelectorAll(".plan-btn").forEach(function (b) {
     b.addEventListener("click", function () {
       if (b.dataset.plan === "Free") { toast("هادي خطتك الحالية"); }
@@ -989,23 +975,9 @@
   }
   function clearMsg() { var m = $("vipMsg"); m.className = "msg"; m.textContent = ""; }
 
+  /* كنحافظو على الكود كيف ما كتبو المستعمل: مفاتيح Gumroad حساسة لحالة الحروف */
   function normalize(code) {
-    return (code || "").toUpperCase().replace(/\s+/g, "").replace(/[^A-Z0-9-]/g, "");
-  }
-
-  /* تحقق محلي ديال شكل الكود — كيتستعمل غير منين Gumroad ما مربوطش أو ما جاوبش.
-     الصيغة: BRHX-AAAA-BBBB-CCCC  حيث CCCC = checksum ديال AAAA+BBBB */
-  function localChecksum(part) {
-    var h = 0;
-    for (var i = 0; i < part.length; i++) h = (h * 33 + part.charCodeAt(i)) % 1679616;
-    var s = h.toString(36).toUpperCase();
-    while (s.length < 4) s = "0" + s;
-    return s;
-  }
-  function localCheck(code) {
-    var m = /^BRHX-([A-Z0-9]{4})-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(code);
-    if (!m) return false;
-    return localChecksum(m[1] + m[2]) === m[3];
+    return (code || "").replace(/\s+/g, "");
   }
 
   function activateVip(code, via) {
@@ -1014,15 +986,12 @@
     refresh();
   }
 
-  /* ===== مكان التحقق الحقيقي من Gumroad =====
-     كيتبع https://gumroad.com/api#licenses : POST product_permalink + license_key.
-     إلا كان المنتوج مربوط و Gumroad جاوب، الحكم ديالو هو اللي كيتطبق.
-     إلا ما كانش مربوط أو الشبكة ما خدمتش، كنرجعو للتحقق المحلي ديال شكل الكود.
-     ملاحظة للمستقبل: إلا بغيتي تحقق قوي 100% بلا ما يبان المفتاح،
-     دير proxy صغير (Cloudflare Worker) كيدير نفس الطلب من السيرفر. */
+  /* ===== التحقق الحقيقي من Gumroad =====
+     POST https://api.gumroad.com/v2/licenses/verify بـ product_id + license_key.
+     success === true هو الحكم الوحيد: الكود المسترجع، ولا اللي عليه chargeback،
+     ولا الاشتراك الملغى كيترفض. إلا الشبكة ما خدمتش ما كيتفتحش والو. */
   function verifyWithGumroad(code) {
-    if (!GUMROAD_PRODUCT_PERMALINK) return Promise.reject({ reason: "noconfig" });
-    var body = "product_permalink=" + encodeURIComponent(GUMROAD_PRODUCT_PERMALINK) +
+    var body = "product_id=" + encodeURIComponent(GUMROAD_PRODUCT_ID) +
                "&license_key=" + encodeURIComponent(code);
     return fetch(GUMROAD_VERIFY, {
       method: "POST",
@@ -1039,6 +1008,8 @@
       }
       if (res.status === 404 || j.success === false) return { ok: false, reason: "invalid" };
       return { ok: false, reason: "error" };
+    }, function () {
+      return { ok: false, reason: "offline" };
     });
   }
 
@@ -1054,23 +1025,13 @@
     $("vipActivate").textContent = "كنتحقق…";
 
     verifyWithGumroad(code).then(function (res) {
-      if (res.ok) { activateVip(code, "gumroad"); msg("ok", "تم تفعيل VIP ✓ (تحقق من Gumroad)"); toast("VIP مفعّل ✓"); }
+      if (res.ok) { activateVip(code, "gumroad"); msg("ok", "تم التحقق من الكود مع Gumroad ✓ VIP مفعّل فهاد الجهاز."); toast("VIP مفعّل ✓"); }
       else if (res.reason === "invalid") { msg("err", "هاد الكود ماشي صحيح ولا ما بقاش صالح. عاود شوف الإيميل ديال Gumroad."); }
-      else if (res.reason === "inactive") { msg("err", "هاد الكود متوقف (مسترجع ولا ملغى)."); }
-      else { msg("warn", "ما قدرناش نتأكدو من Gumroad دابا. عاود جرّب من بعد."); }
-    }).catch(function (err) {
-      var reason = err && err.reason;
-      if (reason === "noconfig" || reason === "network") {
-        if (localCheck(code)) {
-          activateVip(code, "local");
-          msg("warn", "تفعّل VIP ✓ (تحقق محلي ديال شكل الكود — التحقق الرسمي من Gumroad غادي يتزاد قريباً).");
-          toast("VIP مفعّل ✓");
-        } else {
-          msg("err", "الكود ماشي صحيح. تأكد منو وعاود جرّب، ولا تواصل مع الدعم.");
-        }
-      } else {
-        msg("err", "وقع مشكل فالتحقق. عاود جرّب من بعد.");
-      }
+      else if (res.reason === "inactive") { msg("err", "هاد الكود متوقف (مسترجع ولا ملغى)، ما بقاش صالح."); }
+      else if (res.reason === "offline") { msg("err", "ما قدرناش نوصلو بـ Gumroad. تأكد من الإنترنت وعاود جرّب."); }
+      else { msg("err", "Gumroad ما جاوبش دابا. عاود جرّب من بعد شوية."); }
+    }).catch(function () {
+      msg("err", "ما قدرناش نتحققو من الكود. تأكد من الإنترنت وعاود جرّب.");
     }).then(function () {
       busy = false;
       $("vipActivate").textContent = "فعّل";
@@ -1103,7 +1064,6 @@
   /* ---------------- boot ---------------- */
   usage();
   refresh();
-  if (!GUMROAD_URL) { $("gumroadLink").style.opacity = ".6"; $("gumroadLink").title = "رابط المنتوج غادي يتزاد قريباً"; }
 })();
 
 </script>
